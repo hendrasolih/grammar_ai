@@ -1,0 +1,321 @@
+/* =========================================================
+   HOME PAGE STYLES
+   Page-specific: hero, form, result, footer
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   PAGE LAYOUT (sticky footer)
+   --------------------------------------------------------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page > main {
+  flex: 1 0 auto;
+  padding-bottom: var(--space-7);
+}
+
+.footer {
+  flex-shrink: 0;
+  padding-block: var(--space-5);
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------
+   HERO
+   --------------------------------------------------------- */
+.hero {
+  text-align: center;
+  padding-block: var(--space-8) var(--space-6);
+  animation: fadeInUp 500ms ease both;
+}
+
+.hero__title {
+  font-size: var(--fs-3xl);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--primary);
+}
+
+.hero__subtitle {
+  max-width: 36rem;
+  margin: var(--space-4) auto 0;
+  font-size: var(--fs-lg);
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-block: var(--space-7) var(--space-5);
+  }
+
+  .hero__title {
+    font-size: var(--fs-2xl);
+  }
+
+  .hero__subtitle {
+    font-size: var(--fs-base);
+  }
+}
+
+/* ---------------------------------------------------------
+   GRAMMAR FORM
+   --------------------------------------------------------- */
+.grammar-form {
+  background-color: var(--white);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  animation: fadeInUp 500ms ease 60ms both;
+}
+
+.grammar-form__textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: var(--space-4);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  resize: vertical;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.grammar-form__textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.grammar-form__textarea:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(18, 77, 28, 0.15);
+}
+
+.grammar-form__textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.grammar-form__count {
+  margin-top: var(--space-2);
+  text-align: right;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.grammar-form__button {
+  width: 100%;
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--white);
+  background-color: var(--secondary);
+  border: none;
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.grammar-form__button:hover:not(:disabled) {
+  background-color: var(--primary);
+}
+
+.grammar-form__button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.grammar-form__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Larger button on mobile, auto width from small tablets up */
+@media (min-width: 560px) {
+  .grammar-form__button {
+    width: auto;
+    min-width: 180px;
+  }
+}
+
+/* ---------------------------------------------------------
+   RESULT CARD
+   --------------------------------------------------------- */
+.result-card {
+  margin-top: var(--space-6);
+  background-color: var(--white);
+  padding: var(--space-5); /* 24px per spec */
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: fadeInUp 400ms ease both;
+}
+
+/* Offset auto-scroll so the sticky navbar doesn't cover the card */
+.result-anchor {
+  scroll-margin-top: calc(var(--navbar-height) + var(--space-4));
+}
+
+.result-card__title {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.result-card__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.result-card__label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.result-card__text {
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.result-card__text--original {
+  color: var(--muted);
+}
+
+.result-card__text--corrected {
+  font-weight: 600;
+  color: var(--secondary);
+  padding: var(--space-2) var(--space-3);
+  background-color: rgba(228, 176, 40, 0.12); /* accent tint */
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.result-card__score {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.result-card__score-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.result-card__score-value {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.result-card__bar {
+  width: 100%;
+  height: 12px;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.result-card__bar-fill {
+  display: block;
+  height: 100%;
+  background-color: var(--secondary); /* #124D1C per spec */
+  border-radius: 999px;
+  transition: width 600ms ease;
+}
+
+/* ---------------------------------------------------------
+   LOADING
+   --------------------------------------------------------- */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.loading__spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(228, 176, 40, 0.25); /* accent tint track */
+  border-top-color: var(--accent);            /* #E4B028 */
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+.loading__text {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------------------------------
+   ERROR MESSAGE
+   --------------------------------------------------------- */
+.error-message {
+  margin-top: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  text-align: center;
+  font-size: var(--fs-base);
+  font-weight: 500;
+  color: var(--primary);
+  background-color: rgba(228, 176, 40, 0.15); /* accent tint */
+  border: 1px solid rgba(228, 176, 40, 0.5);
+  border-radius: var(--radius-md);
+  animation: fadeIn 300ms ease both;
+}
+
+/* ---------------------------------------------------------
+   ENTRANCE ANIMATIONS (subtle)
+   Reduced motion is honored globally (global.css)
+   --------------------------------------------------------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+
+
+
